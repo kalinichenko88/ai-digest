@@ -1,4 +1,4 @@
-FROM node:26.13.1-alpine AS build
+FROM node:26.14.0-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -6,7 +6,7 @@ COPY src/ src/
 COPY tsconfig.json tsconfig.build.json ./
 RUN npm run build
 
-FROM node:26.13.1-alpine
+FROM node:26.14.0-alpine
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts
